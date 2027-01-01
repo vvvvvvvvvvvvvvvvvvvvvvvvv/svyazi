@@ -1,0 +1,10 @@
+{
+  "name": "svyazi",
+  "private": true,
+  "type": "module",
+  "description": "Связи — ежедневная головоломка в духе Connections на русском",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 8080"
+  }
+}

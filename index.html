@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1218">
+<meta name="description" content="Связи — ежедневная головоломка: найдите четыре группы по четыре слова.">
+<title>Связи — головоломка дня</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="icon-btn" id="btn-rules" type="button" aria-label="Как играть">?</button>
+    <div class="brand">
+      <h1>Связи</h1>
+      <div class="sub" id="puzzle-label">Пазл дня</div>
+    </div>
+    <button class="icon-btn" id="btn-archive" type="button" aria-label="Архив пазлов" title="Архив">🗂️</button>
+    <div class="streak" id="streak" title="Побед подряд в пазле дня">🔥 <span id="streak-value">0</span></div>
+  </header>
+
+  <main class="board">
+    <div class="lives" id="lives" role="img" aria-label="Осталось попыток: 4 из 4"></div>
+    <div class="message" id="message" role="status" aria-live="polite"></div>
+    <div class="solved" id="solved"></div>
+    <div class="grid" id="grid" aria-label="Игровое поле"></div>
+  </main>
+
+  <footer class="controls">
+    <button class="btn" id="btn-shuffle" type="button">Перемешать</button>
+    <button class="btn" id="btn-clear" type="button">Очистить</button>
+    <button class="btn btn-primary" id="btn-submit" type="button" disabled>Проверить</button>
+  </footer>
+</div>
+
+<!-- Правила -->
+<div class="modal" id="modal-rules" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+    <h2 id="rules-title">Как играть</h2>
+    <p>На поле 16 слов. Найдите <b>четыре группы по четыре слова</b>, которые объединяет общий смысл или признак.</p>
+    <ul>
+      <li>Выберите четыре слова и нажмите «Проверить».</li>
+      <li>Верная группа откроется и подсветится своим цветом.</li>
+      <li>На весь пазл даётся 4 попытки — ошибка отнимает одну.</li>
+      <li>Группы бывают с подвохом: слова могут прятать числа, ноты, животных или читаться наоборот.</li>
+    </ul>
+    <p>Каждый день — новый пазл. Победа в пазле дня продлевает серию 🔥</p>
+    <button class="btn btn-primary" type="button" data-close>Понятно</button>
+  </div>
+</div>
+
+<!-- Архив -->
+<div class="modal" id="modal-archive" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="archive-title">
+    <h2 id="archive-title">Архив</h2>
+    <p class="hint">Можно сыграть любой пазл заново. Архив не влияет на серию побед.</p>
+    <div class="archive-list" id="archive-list"></div>
+    <button class="btn" type="button" data-close>Закрыть</button>
+  </div>
+</div>
+
+<!-- Результат -->
+<div class="modal" id="modal-result" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="result-emoji" id="result-emoji" aria-hidden="true">🎉</div>
+    <h2 id="result-title">Победа!</h2>
+    <p id="result-text"></p>
+    <pre class="share-preview" id="share-preview" aria-label="Результат для шаринга"></pre>
+    <div class="sheet-actions">
+      <button class="btn btn-primary" id="btn-result-share" type="button">Поделиться</button>
+      <button class="btn" id="btn-result-archive" type="button">Архив</button>
+      <button class="btn" id="btn-result-close" type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="logic.js"></script>
+<script src="puzzles.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
